@@ -5,93 +5,73 @@ const Navbar = ({ user, onLoginClick, onCartClick }) => {
   const { cartItems } = useCart();
 
   return (
-    <nav className="w-full bg-white border-b shadow-sm">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b shadow-sm">
+      
       <div className="max-w-[1500px] mx-auto flex items-center gap-6 px-6 py-3">
 
         {/* Logo */}
-        <div className="flex items-end gap-1 cursor-pointer select-none">
-          <span className="text-3xl font-bold text-[#0f1111]">
-            Swarn
-          </span>
-          <span className="text-orange-400 text-3xl font-bold">
-            X
-          </span>
+        <div className="text-3xl font-bold cursor-pointer select-none">
+          Swarn<span className="text-orange-400">X</span>
         </div>
 
         {/* Location */}
-        <div className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 cursor-pointer transition">
-          <MapPin size={18} className="text-[#0f1111]" />
+        <div className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-gray-100 cursor-pointer transition">
+          <MapPin size={18} />
           <div className="leading-tight">
-            <div className="text-xs text-gray-500">
-              Delivering to Bhopal
-            </div>
-            <div className="font-semibold text-[#0f1111]">
-              Update location
-            </div>
+            <div className="text-xs text-gray-500">Delivering to Bhopal</div>
+            <div className="font-semibold text-sm">Update location</div>
           </div>
         </div>
 
-        {/* Search Bar */}
-        <div className="flex flex-1 items-center border border-gray-300 rounded-lg overflow-hidden h-11">
-
-          <div className="px-3 bg-gray-100 flex items-center gap-1 text-sm text-[#0f1111]">
+        {/* Search */}
+        <div className="flex flex-1 h-12 rounded-full overflow-hidden border bg-white shadow-sm">
+          <div className="px-4 bg-gray-100 flex items-center text-sm">
             All <ChevronDown size={14} />
           </div>
 
           <input
             type="text"
             placeholder="Search Swarn-X"
-            className="flex-1 px-3 outline-none text-[#0f1111]"
+            className="flex-1 px-4 outline-none"
           />
 
-          <button className="bg-orange-400 hover:bg-orange-500 px-5 h-full flex items-center transition">
-            <Search size={18} className="text-black" />
+          <button className="bg-orange-400 px-6 hover:bg-orange-500 transition">
+            <Search size={18} />
           </button>
         </div>
 
-        {/* Language */}
-        <div className="flex items-center gap-1 font-semibold text-[#0f1111] cursor-pointer">
-          EN <ChevronDown size={14} />
-        </div>
-
-        {/* Account */}
-        <div
+        {/* Sign In */}
+        <button
           onClick={onLoginClick}
-          className="leading-tight cursor-pointer hover:text-orange-400 transition"
+          className="px-4 py-2 rounded-full bg-black text-white font-semibold hover:bg-gray-800 transition"
         >
-          <div className="text-xs text-gray-500">
-            Hello, {user ? user.name : "sign in"}
-          </div>
-          <div className="font-semibold text-[#0f1111]">
-            Account & Lists
-          </div>
-        </div>
+          {user ? user.name : "Sign In"}
+        </button>
 
         {/* Orders */}
-        <div className="leading-tight cursor-pointer hover:text-orange-400 transition">
-          <div className="text-xs text-gray-500">
-            Returns
-          </div>
-          <div className="font-semibold text-[#0f1111]">
-            & Orders
-          </div>
+        <div
+          className="px-4 py-2 rounded-lg font-semibold cursor-pointer
+          hover:bg-black hover:text-white transition-all duration-300"
+        >
+          Orders
         </div>
 
         {/* Cart */}
         <div
           onClick={onCartClick}
-          className="flex items-center gap-1 relative cursor-pointer text-[#0f1111] hover:text-orange-400 transition"
+          className="relative flex items-center gap-2 px-4 py-2 rounded-lg
+          bg-gray-100 cursor-pointer font-semibold
+          hover:bg-black hover:text-white transition-all duration-300"
         >
-          <ShoppingCart size={24} />
-          <span className="font-semibold">Cart</span>
+          <ShoppingCart size={20} />
+          <span>Cart</span>
 
           {cartItems.length > 0 && (
-            <span className="absolute -top-2 left-4 text-orange-400 text-xs font-bold">
+            <span className="absolute -top-2 -right-2 bg-orange-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
               {cartItems.length}
             </span>
           )}
         </div>
-
       </div>
     </nav>
   );
